@@ -8,7 +8,7 @@ app_port: 8000
 pinned: false
 ---
 
-# DevisionX × Syteq — Demo 2: BIM Clash Inspector
+# DevisionX  — Demo 2: BIM Clash Inspector
 
 Upload a **real IFC model** → the backend computes clashes **geometrically** with
 IfcOpenShell → a 3D viewer shows the model massing with clashes glowing red →
