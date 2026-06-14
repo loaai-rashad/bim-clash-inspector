@@ -1,0 +1,17 @@
+# Keep secrets, local state, and bulky/host-specific dirs OUT of the image.
+# (the small PCERT sample stays; the large samples are fetched in the Dockerfile.)
+backend/.env
+backend/data/
+backend/samples/Schependomlaan.ifc
+backend/samples/Ifc2x3_Duplex_Architecture.ifc
+backend/samples/Ifc2x3_Duplex_MEP.ifc
+backend/.venv/
+backend/venv/
+**/__pycache__/
+**/*.pyc
+backend/probe.py
+backend/matrixprobe.py
+frontend/node_modules/
+frontend/dist/
+.git/
+**/.DS_Store

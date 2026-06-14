@@ -1,0 +1,24 @@
+# Render Blueprint — deploys the BIM Clash Inspector as one Docker web service with
+# a persistent disk (uploaded models + computed clashes survive restarts/redeploys).
+services:
+  - type: web
+    name: devisionx-bim-clash
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    plan: starter            # paid instance required for a persistent disk
+    healthCheckPath: /api/healthz
+    autoDeploy: true
+    disk:
+      name: data
+      mountPath: /data       # matches LIVE_DATA_DIR
+      sizeGB: 1
+    envVars:
+      - key: GEMINI_API_KEY        # set this secret in the Render dashboard
+        sync: false
+      - key: GEMINI_MODEL_RFI
+        value: gemini-2.5-pro
+      - key: GEMINI_MODEL
+        value: gemini-2.5-flash
+      - key: LIVE_DATA_DIR
+        value: /data

@@ -1,0 +1,14 @@
+backend/.env
+backend/data/
+# large sample IFCs are fetched at Docker build time (see Dockerfile), not committed
+backend/samples/Schependomlaan.ifc
+backend/samples/Ifc2x3_Duplex_Architecture.ifc
+backend/samples/Ifc2x3_Duplex_MEP.ifc
+backend/.venv/
+backend/__pycache__/
+backend/*.pyc
+backend/probe.py
+backend/matrixprobe.py
+frontend/node_modules/
+frontend/dist/
+.DS_Store

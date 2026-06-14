@@ -1,0 +1,17 @@
+# Local dev: run the backend in the prebuilt deps image with the code mounted, so
+# IfcOpenShell works (Ubuntu 20.04 host glibc is too old for the wheel) and edits
+# hot-reload. The frontend runs natively with `npm run dev` (proxies /api -> :8000).
+services:
+  backend:
+    image: bim-backend-deps          # build once: see README (docker build ...)
+    working_dir: /work
+    command: uvicorn app:app --host 0.0.0.0 --port 8000 --reload
+    volumes:
+      - ./backend:/work
+      - ./backend/data:/work/data
+    environment:
+      - LIVE_DATA_DIR=/work/data
+    env_file:
+      - ./backend/.env
+    ports:
+      - "8000:8000"
